@@ -1,9 +1,10 @@
-from flask import Flask, request, jsonify, send_from_directory
-import os, json, requests, datetime
-from dotenv import load_dotenv
-load_dotenv()
+from flask import Flask
 
-app = Flask(__name__, static_folder='static')
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "IA Envolve está online!"
 
 KB_PATH = 'kb.json'
 OPENAI_KEY = os.getenv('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')
@@ -125,6 +126,6 @@ def get_kb():
 
 import os
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host='0.0.0.0', port=port)
